@@ -1,0 +1,11 @@
+"use client";
+import { useMemo, useState } from "react";
+import { useStore } from "@/components/store-context";
+import { ProductCard } from "@/components/product-card";
+import { products } from "@/lib/catalog";
+export default function CatalogPage() {
+ const { en }=useStore(); const [query,setQuery]=useState(""); const [category,setCategory]=useState("all"); const [sort,setSort]=useState("featured");
+ const cats=["all",...Array.from(new Set(products.map(p=>en?p.categoryEn:p.category)))];
+ const filtered=useMemo(()=>products.filter(p=>{const name=en?p.nameEn:p.name, desc=en?p.descriptionEn:p.description; return (category==="all"||(en?p.categoryEn:p.category)===category)&&`${name} ${desc}`.toLowerCase().includes(query.toLowerCase());}).sort((a,b)=>sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:0),[category,query,sort,en]);
+ return <section className="section catalog-page"><div className="page-hero"><span className="eyebrow">{en?"THE NAWA COLLECTION":"مجموعة نواة"}</span><h1>{en?"Useful, by design.":"مفيدة، بكل بساطة."}</h1><p>{en?"Digital goods made with care, ready when you are.":"منتجات رقمية أُعدّت بعناية، وجاهزة حين تحتاجها."}</p></div><div className="catalog-toolbar"><div className="category-list">{cats.map(c=><button onClick={()=>setCategory(c)} className={category===c?"selected":""} key={c}>{c==="all"?(en?"All":"الكل"):c}</button>)}</div><div className="catalog-controls"><label className="search-field"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={en?"Search products":"ابحث عن منتج"}/></label><select value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort products"><option value="featured">{en?"Featured":"الأبرز"}</option><option value="low">{en?"Price: low to high":"السعر: الأقل أولاً"}</option><option value="high">{en?"Price: high to low":"السعر: الأعلى أولاً"}</option></select></div></div>{filtered.length?<div className="product-grid">{filtered.map((p,i)=><ProductCard key={p.id} product={p} index={i}/>)}</div>:<div className="no-results"><span>⌕</span><h2>{en?"Nothing found":"لا توجد نتائج"}</h2><p>{en?"Try another search or category.":"جرّب عبارة بحث أو تصنيفاً آخر."}</p></div>}</section>;
+}

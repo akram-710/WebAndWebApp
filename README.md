@@ -1,4 +1,3 @@
-[Uploading README.md…]()
 # نواة | متجر المنتجات الرقمية
 
 واجهة متجر متعددة الصفحات بالعربية والإنجليزية، مبنية باستخدام Next.js App Router وTypeScript وTailwind CSS.

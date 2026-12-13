@@ -1,0 +1,12 @@
+export type Product = { id: string; name: string; nameEn: string; category: string; categoryEn: string; description: string; descriptionEn: string; price: number; oldPrice?: number; rating: number; reviews: number; badge?: string; badgeEn?: string; color: string; icon: string };
+
+export const products: Product[] = [
+  { id: "focus", name: "مساحة تركيز", nameEn: "Focus Workspace", category: "قوالب إنتاجية", categoryEn: "Productivity", description: "نظام متكامل لتنظيم مهامك وأهدافك الأسبوعية.", descriptionEn: "A complete system for organizing tasks and weekly goals.", price: 12, oldPrice: 18, rating: 4.9, reviews: 128, badge: "الأكثر طلباً", badgeEn: "Best seller", color: "#e8e4ff", icon: "◫" },
+  { id: "studio", name: "حزمة الاستوديو", nameEn: "Studio UI Kit", category: "تصميم وواجهات", categoryEn: "Design", description: "مكوّنات واجهات أنيقة تسرّع بداية مشروعك.", descriptionEn: "Elegant UI components to speed up your next project.", price: 24, rating: 4.8, reviews: 84, badge: "جديد", badgeEn: "New", color: "#dff4eb", icon: "✳" },
+  { id: "launch", name: "دليل الإطلاق", nameEn: "Launch Playbook", category: "أدلة رقمية", categoryEn: "Guides", description: "خطوات عملية لتحويل فكرتك إلى إطلاق منظم.", descriptionEn: "A practical roadmap to turn an idea into a confident launch.", price: 9, rating: 4.7, reviews: 63, color: "#ffebdb", icon: "↗" },
+  { id: "brand", name: "مجموعة هوية بصرية", nameEn: "Brand Identity Pack", category: "تصميم وواجهات", categoryEn: "Design", description: "ملفات جاهزة لبناء علامة متناسقة من البداية.", descriptionEn: "Ready-to-use assets for a coherent brand identity.", price: 19, rating: 5, reviews: 42, color: "#ffe3e8", icon: "◈" },
+  { id: "planner", name: "مخطط العادات", nameEn: "Habit Planner", category: "قوالب إنتاجية", categoryEn: "Productivity", description: "تابع عاداتك بخطة بسيطة تمنحك وضوحاً يومياً.", descriptionEn: "Track your habits with a simple, clear daily plan.", price: 7, rating: 4.8, reviews: 97, color: "#e0efff", icon: "▦" },
+  { id: "content", name: "تقويم المحتوى", nameEn: "Content Calendar", category: "أدلة رقمية", categoryEn: "Guides", description: "نظّم أفكارك وجدول النشر في مساحة واحدة.", descriptionEn: "Plan ideas and publishing dates in one workspace.", price: 11, rating: 4.9, reviews: 56, color: "#fff2cf", icon: "◷" },
+];
+
+export const formatPrice = (price: number, en = false) => `${price.toFixed(2)} ${en ? "USD" : "دولار"}`;
