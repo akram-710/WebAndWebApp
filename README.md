@@ -1,7 +1,7 @@
 # نواة | متجر المنتجات الرقمية
 
 واجهة متجر متعددة الصفحات بالعربية والإنجليزية، مبنية باستخدام Next.js App Router وTypeScript وTailwind CSS.
-
+## تصفح الموقع: https://web3-topaz-psi.vercel.app
 ## البدء
 
 ```bash
